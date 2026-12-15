@@ -289,7 +289,7 @@ export class ProseWriter {
   ): this {
     if (args.length === 1 && typeof args[0] === 'function') {
       const { builder, getItems } = this.createListBuilder();
-      (args[0] as (l: ListBuilder) => void)(builder);
+      args[0](builder);
       const items = getItems();
       const listContent = items
         .map((item) => {
@@ -337,7 +337,7 @@ export class ProseWriter {
     ...args: [(l: ListBuilder) => void] | (string | number | boolean | ProseWriter)[]
   ): this {
     if (args.length === 1 && typeof args[0] === 'function') {
-      return this.unorderedList(args[0] as (l: ListBuilder) => void);
+      return this.unorderedList(args[0]);
     }
     return this.unorderedList(...(args as (string | number | boolean | ProseWriter)[]));
   }
@@ -354,7 +354,7 @@ export class ProseWriter {
   ): this {
     if (args.length === 1 && typeof args[0] === 'function') {
       const { builder, getItems } = this.createListBuilder();
-      (args[0] as (l: ListBuilder) => void)(builder);
+      args[0](builder);
       let index = 1;
       const items = getItems();
       const listContent = items
@@ -421,7 +421,7 @@ export class ProseWriter {
   ): this {
     if (args.length === 1 && typeof args[0] === 'function') {
       const { builder, getItems } = this.createListBuilder();
-      (args[0] as (l: ListBuilder) => void)(builder);
+      args[0](builder);
       const items = getItems();
       const listContent = items
         .map((item) => {
@@ -1101,7 +1101,7 @@ export class ProseWriter {
       ) => {
         const sub = this.createChildWriter();
         if (args.length === 1 && typeof args[0] === 'function') {
-          sub.unorderedList(args[0] as (l: ListBuilder) => void);
+          sub.unorderedList(args[0]);
         } else {
           sub.unorderedList(...(args as (string | number | boolean | ProseWriter)[]));
         }
@@ -1113,7 +1113,7 @@ export class ProseWriter {
       ) => {
         const sub = this.createChildWriter();
         if (args.length === 1 && typeof args[0] === 'function') {
-          sub.list(args[0] as (l: ListBuilder) => void);
+          sub.list(args[0]);
         } else {
           sub.list(...(args as (string | number | boolean | ProseWriter)[]));
         }
@@ -1125,7 +1125,7 @@ export class ProseWriter {
       ) => {
         const sub = this.createChildWriter();
         if (args.length === 1 && typeof args[0] === 'function') {
-          sub.orderedList(args[0] as (l: ListBuilder) => void);
+          sub.orderedList(args[0]);
         } else {
           sub.orderedList(...(args as (string | number | boolean | ProseWriter)[]));
         }
@@ -1210,21 +1210,21 @@ const buildWrite = (safeMode: boolean) => {
       ): ProseWriter => {
         const pw = createWriter();
         if (args.length === 1 && typeof args[0] === 'function') {
-          return pw.unorderedList(args[0] as (l: ListBuilder) => void);
+          return pw.unorderedList(args[0]);
         }
         return pw.unorderedList(...(args as WriterValue[]));
       },
       list: (...args: [(l: ListBuilder) => void] | WriterValue[]): ProseWriter => {
         const pw = createWriter();
         if (args.length === 1 && typeof args[0] === 'function') {
-          return pw.list(args[0] as (l: ListBuilder) => void);
+          return pw.list(args[0]);
         }
         return pw.list(...(args as WriterValue[]));
       },
       orderedList: (...args: [(l: ListBuilder) => void] | WriterValue[]): ProseWriter => {
         const pw = createWriter();
         if (args.length === 1 && typeof args[0] === 'function') {
-          return pw.orderedList(args[0] as (l: ListBuilder) => void);
+          return pw.orderedList(args[0]);
         }
         return pw.orderedList(...(args as WriterValue[]));
       },
@@ -1233,7 +1233,7 @@ const buildWrite = (safeMode: boolean) => {
       ): ProseWriter => {
         const pw = createWriter();
         if (args.length === 1 && typeof args[0] === 'function') {
-          return pw.tasks(args[0] as (l: ListBuilder) => void);
+          return pw.tasks(args[0]);
         }
         return pw.tasks(...(args as (WriterValue | [WriterValue, boolean])[]));
       },

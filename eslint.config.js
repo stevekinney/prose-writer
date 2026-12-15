@@ -1,7 +1,8 @@
 import js from '@eslint/js';
+import eslintComments from '@eslint-community/eslint-plugin-eslint-comments';
 import eslintConfigPrettier from 'eslint-config-prettier';
-import eslintComments from 'eslint-plugin-eslint-comments';
-import importPlugin from 'eslint-plugin-import';
+import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript';
+import { importX } from 'eslint-plugin-import-x';
 import promise from 'eslint-plugin-promise';
 import regexp from 'eslint-plugin-regexp';
 import simpleImportSort from 'eslint-plugin-simple-import-sort';
@@ -20,7 +21,7 @@ const testFiles = [
 const commonPlugins = {
   promise,
   unicorn,
-  import: importPlugin,
+  'import-x': importX,
   'eslint-comments': eslintComments,
   regexp,
   'unused-imports': unusedImports,
@@ -53,11 +54,11 @@ const unicornRules = {
 };
 
 const importRules = {
-  'import/no-extraneous-dependencies': 'off',
-  'import/order': 'off',
-  'import/first': 'error',
-  'import/no-duplicates': 'error',
-  'import/no-cycle': 'error',
+  'import-x/no-extraneous-dependencies': 'off',
+  'import-x/order': 'off',
+  'import-x/first': 'error',
+  'import-x/no-duplicates': 'error',
+  'import-x/no-cycle': 'error',
   'unused-imports/no-unused-imports': 'error',
   'simple-import-sort/imports': 'error',
   'simple-import-sort/exports': 'error',
@@ -111,9 +112,15 @@ export default [
     },
     plugins: commonPlugins,
     settings: {
-      'import/resolver': {
-        typescript: { project: ['./tsconfig.json'], alwaysTryTypes: true },
-      },
+      'import-x/extensions':
+        importX.flatConfigs.typescript.settings['import-x/extensions'],
+      'import-x/parsers': importX.flatConfigs.typescript.settings['import-x/parsers'],
+      'import-x/resolver-next': [
+        createTypeScriptImportResolver({
+          project: ['./tsconfig.json'],
+          alwaysTryTypes: true,
+        }),
+      ],
     },
     rules: {
       ...coreRules,
@@ -123,7 +130,7 @@ export default [
       ...eslintCommentsRules,
       ...regexpRules,
       // Reduce noise and duplication with TS
-      'import/no-cycle': 'warn',
+      'import-x/no-cycle': 'warn',
       '@typescript-eslint/no-unused-vars': 'off',
       'unused-imports/no-unused-vars': [
         'warn',
