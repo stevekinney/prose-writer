@@ -98,9 +98,7 @@
   "dependencies": {},
   "devDependencies": {
     "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
-    "@eslint/eslintrc": "^3.3.7",
     "@eslint/js": "^10.0.1",
-    "@eslint/markdown": "^9.0.0",
     "@types/bun": "^1.4.5",
     "@types/mdast": "^4.0.4",
     "@typescript-eslint/eslint-plugin": "^8.76.0",
