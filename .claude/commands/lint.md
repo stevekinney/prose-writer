@@ -6,7 +6,7 @@ description: Fix all code quality issues in the codebase through iterative error
 
 Your mission is to fix ALL code quality issues in this codebase. This includes:
 
-- **Linting errors** (ESLint warnings and errors)
+- **Linting errors** (Oxlint warnings and errors)
 - **TypeScript compilation errors**
 - **Test failures**
 - **Code formatting issues**
@@ -37,7 +37,7 @@ Run these commands to check for issues, but remember: When they fail, that's whe
 
 Start by checking what issues exist, then systematically fix them all.
 
-Do _not_ modify any of the existing ESLint rules (e.g. `eslint.config.ts`), TypeScript configuration (e.g. `tsconfig.json`). Do _not_ trying to use inline comments to bypass rules.
+Do _not_ modify any of the existing Oxlint rules (e.g. `.oxlintrc.json`), TypeScript configuration (e.g. `tsconfig.json`). Do _not_ trying to use inline comments to bypass rules.
 
 1. It is _never_ acceptable to leave failing tests.
 2. It is _never_ accceptable to leave typecheck errors.

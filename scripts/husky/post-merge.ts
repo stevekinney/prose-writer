@@ -27,7 +27,7 @@ const any = (files: string[]) => files.some((f) => has(f));
 
 const configFiles = [
   'tsconfig.json',
-  'eslint.config.js',
+  '.oxlintrc.json',
   '.prettierrc',
   'bunfig.toml',
   '.env.example',
