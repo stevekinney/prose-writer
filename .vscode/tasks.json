@@ -31,13 +31,13 @@
     {
       "label": "Lint",
       "type": "shell",
-      "command": "bun run lint",
+      "command": "bun run lint --format=stylish",
       "problemMatcher": ["$eslint-stylish"]
     },
     {
       "label": "Lint (Fix)",
       "type": "shell",
-      "command": "bun run lint:fix",
+      "command": "bun run lint:fix --format=stylish",
       "problemMatcher": ["$eslint-stylish"]
     },
     {
@@ -57,7 +57,7 @@
       "type": "shell",
       "command": "bun run validate",
       "group": "build",
-      "problemMatcher": ["$eslint-stylish", "$tsc"]
+      "problemMatcher": ["$tsc"]
     }
   ]
 }

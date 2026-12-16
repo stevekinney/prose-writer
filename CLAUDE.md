@@ -74,12 +74,12 @@ There is no shared `src/types.ts` in this template. Add shared or domain-specifi
 
 - Tests use Bun's built-in test runner with `describe`, `it`, `expect`.
 - Test files are typically colocated with sources using the `.test.ts` suffix.
-- ESLint rules are relaxed for test files (`*.test.ts`, `*.spec.ts`, `test/**`, `__tests__/**`). You can use `any`, non-null assertions, unused variables, and other patterns that would normally be flagged.
+- Oxlint rules are relaxed for test files (`*.test.ts`, `*.spec.ts`, `test/**`, `__tests__/**`). You can use `any`, non-null assertions, unused variables, and other patterns that would normally be flagged.
 - A separate `tsconfig.test.json` is available with relaxed TypeScript settings for tests.
 
 ### Import Organization
 
-Prettier plus import sorting keeps imports consistent. A common order is:
+No tool enforces import order, so follow this order by convention:
 
 1. Bun built-ins (e.g., `import { file, write } from 'bun'`)
 2. Node built-ins (e.g., `import { readFile } from 'node:fs'`)
@@ -115,5 +115,5 @@ When a Bun equivalent doesn't exist or Node's API is more appropriate for the us
 
 - **bunfig.toml**: Build targets Bun with sourcemaps and minification.
 - **TypeScript**: Uses Bun types; Node type libs are not included by default.
-- **ESLint**: Flat config with `typescript-eslint` presets; type-aware rules only under `src/**` for speed. Unused imports are auto-fixable via `eslint-plugin-unused-imports`; import order via `eslint-plugin-simple-import-sort`; stylistic conflicts disabled by `eslint-config-prettier`. Test files have relaxed rules.
+- **Oxlint**: `.oxlintrc.json`, with the `typescript`, `unicorn`, `import`, and `promise` plugins. Type-aware rules (through `oxlint-tsgolint`) apply only under `src/**`. Oxlint has no stylistic rules, so it doesn't conflict with Prettier. Unused imports are reported as warnings and fail `typecheck` through `noUnusedLocals`. Test files have relaxed rules.
 - **Testing**: You can run tests in parallel via `bun test --parallel`.
