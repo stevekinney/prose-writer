@@ -115,5 +115,5 @@ When a Bun equivalent doesn't exist or Node's API is more appropriate for the us
 
 - **bunfig.toml**: Build targets Bun with sourcemaps and minification.
 - **TypeScript**: Uses Bun types; Node type libs are not included by default.
-- **Oxlint**: `.oxlintrc.json`, with the `typescript`, `unicorn`, `import`, and `promise` plugins. Type-aware rules (through `oxlint-tsgolint`) apply only under `src/**`. Oxlint has no stylistic rules, so it doesn't conflict with Prettier. Unused imports are reported as warnings and fail `typecheck` through `noUnusedLocals`. Test files have relaxed rules. `oxlint` is pinned to an exact version.
+- **Oxlint**: `.oxlintrc.json`, with the `typescript`, `unicorn`, `import`, and `promise` plugins. Type-aware rules (through `oxlint-tsgolint`) apply only under `src/**`. Oxlint has no stylistic rules, so it doesn't conflict with Prettier. Unused imports are reported as warnings and fail `typecheck` through `noUnusedLocals`. Test files have relaxed rules.
 - **Testing**: You can run tests in parallel via `bun test --parallel`.

@@ -95,7 +95,8 @@
     "typescript/no-wrapper-object-types": "error",
     "typescript/prefer-as-const": "error",
     "typescript/prefer-namespace-keyword": "error",
-    "typescript/triple-slash-reference": "error"
+    "typescript/triple-slash-reference": "error",
+    "no-useless-assignment": "error"
   },
   "overrides": [
     {
@@ -124,7 +125,8 @@
             "varsIgnorePattern": "^_",
             "ignoreRestSiblings": true
           }
-        ]
+        ],
+        "promise/no-return-in-finally": "warn"
       },
       "globals": {
         "Bun": "readonly"
