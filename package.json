@@ -110,7 +110,7 @@
     "remark-parse": "^11.0.0",
     "remark-stringify": "^11.0.0",
     "sort-package-json": "^4.1.0",
-    "typescript": "~6.0.3",
+    "typescript": "^7.0.2",
     "unified": "^11.0.5",
     "unist-util-remove": "^4.0.0"
   },
